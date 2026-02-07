@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #283c86, #45a247);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: #ffffff;
+      color: #333;
+      border-radius: 15px;
+      padding: 25px 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #283c86;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #283c86;
+      box-shadow: 0 0 5px rgba(40, 60, 134, 0.5);
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      background: #283c86;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1e2d63;
+    }
+
+    .tooltip {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: -10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      input, textarea {
+        font-size: 0.9rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Additional Styling */
+    .message {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 20px;
+      color: #45a247;
+    }
+
+    .error {
+      color: #e63946;
+    }
+
+    .success {
+      color: #2a9d8f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contact Us</h1>
+    <form id="contactForm">
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        <div class="tooltip">Please provide your full name.</div>
+      </div>
+
+      <div>
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <div class="tooltip">We'll never share your email with anyone else.</div>
+      </div>
+
+      <div>
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="message" id="responseMessage"></div>
+  </div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Collect Form Data
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const responseMessage = document.getElementById('responseMessage');
+
+      if (name && email && message) {
+        // Format WhatsApp Message
+        const whatsappNumber = "+2348137565810";
+        const whatsappMessage = `Hello, I am ${name}.%0A%0A${message}`;
+        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+        
+        // Redirect to WhatsApp
+        window.open(whatsappURL, '_blank');
+        
+        // Show Success Message
+        responseMessage.textContent = "Redirecting to WhatsApp...";
+        responseMessage.classList.remove('error');
+        responseMessage.classList.add('success');
+      } else {
+        // Show Error Message
+        responseMessage.textContent = "Please fill out all fields correctly.";
+        responseMessage.classList.remove('success');
+        responseMessage.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>
